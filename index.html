@@ -174,8 +174,7 @@ async function out(name,txt,type,title){
  modal(`<h2>${esc(name)}</h2><p class="note">Copia este texto y guárdalo en Notas o en un archivo con la extensión ${esc(name.split('.').pop())}.</p><textarea id="cp" readonly style="min-height:200px">${esc(txt)}</textarea><button class="btn" data-a="copy">Copiar todo</button>`);
 }
 function shareHTML(a,notes,title){
- return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{margin:0;background:#07120e;color:#f6efdc;font-family:Georgia,serif;padding:28px 16px}h1{font-weight:400;letter-spacing:.25em;color:#ffd23f;text-align:center}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:1000px;margin:auto}.c{background:#0d1c16;border:1px solid #2ee6a066;border-radius:14px;overflow:hidden}.c img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.c div{padding:12px 14px}h3{margin:0 0 4px}a{color:#ffd23f}p{margin:6px 0 0;font-size:14px;color:#9fbfae}</style></head><body><h1>${esc(title)}</h1><div class="g">${a.map(i=>`<div class="c">${i.photos[0]?`<img src="${i.photos[0]}" alt="">`:''}<div><h3>${esc(i.name)}</h3><b>${CUR(i.price)}</b><p>${esc(i.store)}${i.variant?' · '+esc(i.variant):''}</p>${i.url?`<p><a href="${esc(i.url)}">Ver en la tienda</a></p>`:''}${notes&&i.notes?`<p><i>${esc(i.notes)}</i></p>`:''}</div></div>`).join('')}</div><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
-</body></html>`;
+ return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{margin:0;background:#07120e;color:#f6efdc;font-family:Georgia,serif;padding:28px 16px}h1{font-weight:400;letter-spacing:.25em;color:#ffd23f;text-align:center}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:1000px;margin:auto}.c{background:#0d1c16;border:1px solid #2ee6a066;border-radius:14px;overflow:hidden}.c img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.c div{padding:12px 14px}h3{margin:0 0 4px}a{color:#ffd23f}p{margin:6px 0 0;font-size:14px;color:#9fbfae}</style></head><body><h1>${esc(title)}</h1><div class="g">${a.map(i=>`<div class="c">${i.photos[0]?`<img src="${i.photos[0]}" alt="">`:''}<div><h3>${esc(i.name)}</h3><b>${CUR(i.price)}</b><p>${esc(i.store)}${i.variant?' · '+esc(i.variant):''}</p>${i.url?`<p><a href="${esc(i.url)}">Ver en la tienda</a></p>`:''}${notes&&i.notes?`<p><i>${esc(i.notes)}</i></p>`:''}</div></div>`).join('')}</div></body></html>`;
 }
 const act={
  tab(d){V.tab=d.t;render();scrollTo(0,0)},
@@ -256,5 +255,6 @@ document.addEventListener('input',e=>{
 });
 (async()=>{S=await load();try{if((!S||!S.items)&&localStorage.getItem('wl_seen'))LOST=1}catch(e){}if(!S||!S.items)S=def();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>{PERS=p})}catch(e){}S.items.forEach(i=>{i.photos=i.photos||[];i.date=i.date||new Date().toISOString()});fix();render()})();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>
