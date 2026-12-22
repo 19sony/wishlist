@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Wishlist</title>
+<meta name="claude:search" content="Wishlist es una aplicación personal de lista de deseos con estética Miami Penthouse de los años 80. Permite guardar productos con fotos, precios, tiendas y notas, organizarlos por categorías y listas, controlar presupuestos y compartir una versión de solo lectura.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wishlist">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#14402f">
+<style>
+:root{--bor:#1d5a43;--vin:#237052;--cho:#164030;--car:#ff7a1a;--cre:#f6efdc;--cha:#ffd23f;--gold:#ff2bd6;--blk:#06100c;--grn:#0f6b48;--mut:#9fbfae;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--cre);font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;background:radial-gradient(ellipse at top,#1f6048 0,#14402f 55%,#0e2c21 100%) fixed;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%2338d9a0'%3E%3Cpath d='M10 40C30 5 70 5 90 40C70 75 30 75 10 40Z' transform='rotate(-30 50 40)'/%3E%3Cpath d='M95 125C112 98 148 98 165 125C148 152 112 152 95 125Z' transform='rotate(40 130 125)'/%3E%3Cpath d='M0 140C15 115 45 115 60 140C45 165 15 165 0 140Z' transform='rotate(-75 30 140)'/%3E%3Cpath d='M110 20C122 4 148 4 160 20C148 36 122 36 110 20Z' transform='rotate(20 135 20)'/%3E%3C/g%3E%3Cg stroke='%2314402f' stroke-width='2.5' fill='none'%3E%3Cpath d='M20 62L82 20M104 106L158 144M8 150L56 128M116 26L156 14'/%3E%3C/g%3E%3Cg fill='%23ff7a1a'%3E%3Ccircle cx='100' cy='70' r='5'/%3E%3Ccircle cx='40' cy='100' r='4'/%3E%3Ccircle cx='160' cy='70' r='4'/%3E%3C/g%3E%3C/svg%3E");background-size:180px}
+header{text-align:center;padding:18px 16px 6px;position:relative;overflow:hidden;min-height:200px}
+header .pn{width:130px;height:108px;display:block;margin:0 auto;fill:var(--gold);filter:drop-shadow(0 0 10px #ff2bd699)}header .pn{color:#ff2bd6}header .pm{position:absolute;top:12px;width:130px;height:162px;color:#1fbf7a;filter:drop-shadow(0 0 8px #2ee6a066)}header .pm.l{left:max(0%,calc(50% - 300px))}header .pm.r{right:max(0%,calc(50% - 300px));transform:scaleX(-1)}
+h1{font:400 44px/1 Didot,"Bodoni 72",Georgia,serif;letter-spacing:.28em;margin:2px 0 0 .28em;color:var(--cha);text-shadow:0 0 18px #ff2bd699}
+.rule{height:1px;width:200px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+main{max-width:1100px;margin:auto;padding:8px 16px 110px}
+#lists,.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:1px solid var(--gold);background:transparent;color:var(--cha);padding:9px 16px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--gold),var(--car));color:var(--blk);font-weight:600;box-shadow:0 0 14px #ff2bd677}
+.chip.add{border-style:dashed;color:var(--mut)}
+h2{font:400 26px Didot,Georgia,serif;color:var(--cha);margin:22px 0 10px;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.st{background:linear-gradient(160deg,var(--bor),var(--cho));border:1px solid #2ee6a066;border-radius:16px;padding:16px}
+.st small{color:var(--mut);text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.st b{display:block;font:400 26px Didot,Georgia,serif;color:var(--cha);margin-top:6px}
+.st em{font-style:normal;font-size:12px;color:var(--mut)}
+.st.warn b{color:var(--car)}
+.st.ok{background:linear-gradient(160deg,var(--grn),var(--cho))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--cho);border:1px solid #2ee6a055;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 8px 20px #0008}
+.ph{position:relative;aspect-ratio:1;background:linear-gradient(135deg,var(--bor),var(--blk));display:flex;align-items:center;justify-content:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:60%;fill:#2ee6a055}
+.bd{position:absolute;left:8px;top:8px;font-size:11px;padding:4px 10px;border-radius:99px;background:#06100ccc;border:1px solid var(--gold);color:var(--cha)}
+.s-comprado{background:var(--grn)}
+.ci{padding:12px 14px}.ci h3{margin:0 0 4px;font:600 15px/1.25 inherit}
+.pr{font:400 20px Didot,Georgia,serif;color:var(--cha)}.pr s{font-size:13px;color:var(--mut)}
+.ci small{color:var(--mut)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cat{background:linear-gradient(160deg,var(--vin),var(--cho));border:1px solid #2ee6a066;border-radius:16px;padding:14px 16px;cursor:pointer}
+.cat b{font:400 19px Didot,Georgia,serif}.cat div{font-size:13px;color:var(--cha);margin-top:4px}
+.bar{height:6px;background:#0006;border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--car))}.bar.over i{background:#d9534f}
+input,select,textarea{width:100%;background:#0f2e22;color:var(--cre);border:1px solid #2ee6a077;border-radius:12px;padding:12px;font:inherit;font-size:16px;margin:4px 0 10px}
+textarea{min-height:90px}
+label{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}
+.btn{display:inline-block;text-align:center;border:0;border-radius:12px;padding:13px 20px;font:600 15px inherit;font-family:inherit;color:var(--blk);background:linear-gradient(135deg,var(--cha),var(--gold));cursor:pointer}
+.btn.alt{background:transparent;color:var(--cha);border:1px solid var(--gold)}.btn.red{background:#ff2bd6;color:#06100c}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#0f2e22ee;border-top:1px solid var(--gold);backdrop-filter:blur(10px);z-index:5}
+.tb{flex:1;max-width:160px;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:8px;cursor:pointer;letter-spacing:.06em}.tb.on{color:var(--cha);border-bottom:2px solid var(--gold)}
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;border-radius:99px;padding:15px 24px;box-shadow:0 8px 24px #000a}
+.mo{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.mo[hidden]{display:none}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#1d5a43,#12382a);border:1px solid var(--gold);border-radius:22px 22px 0 0;padding:22px 20px calc(30px + env(safe-area-inset-bottom,0px));position:relative}
+.sheet h2{margin-top:0}
+.x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--cha);font-size:30px;cursor:pointer}
+.gal img{width:100%;border-radius:14px;max-height:55vh;object-fit:contain;background:#000}
+.th{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.th img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}.th img.on{border-color:var(--gold)}
+.th .rm{position:relative}.th .rm button{position:absolute;right:-4px;top:-6px;border-radius:99px;border:0;background:var(--vin);color:#fff;width:22px;height:22px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #2ee6a033;font-size:15px}.kv span:first-child{color:var(--mut)}
+.item-row{display:flex;gap:12px;align-items:center;background:var(--cho);border:1px solid #2ee6a044;border-radius:14px;padding:10px;margin-bottom:10px;cursor:pointer}
+.item-row img,.item-row .no{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--bor)}.item-row div{flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:var(--gold);color:var(--blk);padding:10px 18px;border-radius:99px;z-index:50;font-weight:600}
+.warnb{background:#ff7a1a22;border:1px solid #ff7a1a;border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:14px}.warnb .btn{margin-top:8px;padding:9px 16px}
+.note{font-size:13px;color:var(--mut);line-height:1.5}
+@media(max-width:600px){h1{font-size:32px}header .pm{width:84px;height:105px}}
+@media(min-width:700px){.mo{align-items:center}.sheet{border-radius:22px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="pn" viewBox="0 0 120 100"><g id="hf"><path d="M60 20C50 18 42 14 34 6C28 1 23 5 21 14C19 24 15 32 15 44C15 62 28 80 44 88C50 92 55 94 60 94Z"/><path d="M29 46C35 37 48 37 54 47C47 52 36 52 29 46Z" fill="#ffd23f"/><ellipse cx="42" cy="45" rx="1.8" ry="4.6" fill="#0f2e22"/></g><use href="#hf" transform="translate(120 0) scale(-1 1)"/><path d="M52 64H68L60 74Z" fill="#0f2e22"/><path d="M60 74V80M60 80C55 86 49 85 46 81M60 80C65 86 71 85 74 81" fill="none" stroke="#0f2e22" stroke-width="2.2" stroke-linecap="round"/></symbol><symbol id="pm" viewBox="0 0 80 100"><path d="M40 98C42 70 38 50 40 34" stroke="currentColor" stroke-width="4" fill="none"/><path d="M40 34C28 22 12 24 2 36C16 30 28 32 40 34ZM40 34C52 22 68 24 78 36C64 30 52 32 40 34ZM40 34C30 14 16 8 6 12C20 14 30 22 40 34ZM40 34C50 14 64 8 74 12C60 14 50 22 40 34ZM40 34C38 18 40 8 40 2C42 10 44 22 40 34Z" fill="currentColor"/></symbol></svg>
+<header><svg class="pm l"><use href="#pm"/></svg><svg class="pm r"><use href="#pm"/></svg><svg class="pn" viewBox="0 0 120 100"><use href="#pn"/></svg><h1>Wishlist</h1><div class="rule"></div></header>
+<main><div id="lists"></div><div id="app"></div></main>
+<button class="btn fab" data-a="new">+ Añadir deseo</button>
+<nav><button class="tb" data-a="tab" data-t="home">Inicio</button><button class="tb" data-a="tab" data-t="wishes">Mis deseos</button><button class="tb" data-a="tab" data-t="bought">Comprado</button><button class="tb" data-a="tab" data-t="settings">Ajustes</button></nav>
+<div class="mo" id="m" hidden><div class="sheet"><button class="x" data-a="close">×</button><div id="mc"></div></div></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+<script>
+const $=s=>document.querySelector(s);
+const CUR=n=>(+n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ST={quiero:'Lo quiero',comparando:'Comparando precios',pendiente:'Pendiente de comprar',comprado:'Comprado'};
+let PR={alta:'Alta',media:'Media',baja:'Baja'};
+const rebuildPR=()=>{PR={};(S.prios||[]).forEach(p=>PR[p.id]=p.name)};
+const fix=()=>{if(!S.prios)S.prios=[{id:'urgente',name:'Urgente'},{id:'alta',name:'Alta'},{id:'media',name:'Media'},{id:'baja',name:'Baja'},{id:'capricho',name:'Capricho'}];rebuildPR()};
+const NOIMG='<svg viewBox="0 0 80 100" style="color:#2ee6a055"><use href="#pm"/></svg>';
+let LOST=0,PERS=null,S,db=null,V={tab:'home',when:'all',pr:'all',list:'all',cat:'all',q:'',st:'all',sort:'new'},F=null,AK=null,PENDING=null,tmr;
+const def=()=>({budget:0,lists:['Navidad','Verano','Invierno','Cumpleaños','General'].map((n,i)=>({id:'l'+i,name:n})),cats:['Ropa y accesorios','Hogar y decoración','Belleza','Tecnología','Viajes','Otros'].map((n,i)=>({id:'c'+i,name:n,budget:0})),items:[]});
+async function load(){try{db=await new Promise((res,rej)=>{const r=indexedDB.open('wishlist',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return await new Promise((res,rej)=>{const q=db.transaction('k').objectStore('k').get('s');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){db=null;try{return JSON.parse(localStorage.getItem('wl'))}catch(e2){return null}}}
+function mark(){try{if(S.items.length)localStorage.setItem('wl_seen','1')}catch(e){}}
+function save(){if(db){try{db.transaction('k','readwrite').objectStore('k').put(JSON.parse(JSON.stringify(S)),'s');mark();return}catch(e){}}try{localStorage.setItem('wl',JSON.stringify(S))}catch(e){toast('No se pudo guardar: poco espacio')}}
+function saveSoon(){clearTimeout(tmr);tmr=setTimeout(save,500)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function modal(h){$('#mc').innerHTML=h;$('#m').hidden=false}
+function close(){$('#m').hidden=true;$('#mc').innerHTML='';save();render()}
+function ask(title,val,cb,num){modal(`<h2>${title}</h2><input id="ai" ${num?'type="number" inputmode="decimal" min="0"':''} value="${esc(val)}"><button class="btn" data-a="askok">Guardar</button>`);AK=cb;setTimeout(()=>{const e=$('#ai');e&&e.focus()},60)}
+const scope=()=>S.items.filter(i=>!i.arch&&(V.list=='all'||i.list==V.list));
+const sumP=a=>a.reduce((s,i)=>s+(+i.price||0),0);
+const catName=id=>(S.cats.find(c=>c.id==id)||{name:'—'}).name;
+const listName=id=>(S.lists.find(l=>l.id==id)||{name:'—'}).name;
+const chip=(id,n)=>`<button class="chip ${V.list==id?'on':''}" data-a="list" data-id="${id}">${esc(n)}</button>`;
+const card=i=>`<article class="card" data-a="open" data-id="${i.id}"><div class="ph">${i.photos[0]?`<img src="${i.photos[0]}" alt="" loading="lazy">`:NOIMG}<span class="bd s-${i.st}">${ST[i.st]}</span></div><div class="ci"><h3>${esc(i.name)}</h3><div class="pr">${CUR(i.price)}${i.old>i.price?` <s>${CUR(i.old)}</s>`:''}</div><small>${esc(i.store)||'&nbsp;'}</small></div></article>`;
+const tile=(l,v,s,c)=>`<div class="st ${c||''}"><small>${l}</small><b>${v}</b><em>${s||''}</em></div>`;
+function render(){
+ document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t==V.tab));
+ $('#lists').innerHTML='';
+ $('#app').innerHTML=({home,wishes,bought,settings})[V.tab]();
+}
+function banner(){
+ let h='';
+ if(LOST&&!S.items.length)h+=`<div class="warnb"><b>Parece que se han borrado tus datos.</b> Si tienes una copia de seguridad, recupérala en Ajustes → Importar archivo o Pegar copia.<br><button class="btn alt" data-a="tab" data-t="settings">Ir a Ajustes</button></div>`;
+ const lb=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):null;
+ if(S.items.length&&(lb==null||lb>=7))h+=`<div class="warnb"><b>${lb==null?'Aún no has hecho ninguna copia de seguridad.':'Hace '+lb+' días de tu última copia.'}</b> Guárdala para no perder tus deseos.<br><button class="btn" data-a="export">Hacer copia ahora</button></div>`;
+ return h}
+function home(){
+ const all=scope(),pend=all.filter(i=>i.st!='comprado'),buy=all.filter(i=>i.st=='comprado');
+ const val=sumP(pend),disp=S.budget-val;
+ const spent=buy.reduce((s,i)=>s+(i.real!=null?+i.real:(+i.price||0)),0);
+ const diff=buy.filter(i=>i.real!=null).reduce((s,i)=>s+(+i.real-(+i.price||0)),0);
+ const cs=S.cats.map(c=>{const p=pend.filter(i=>i.cat==c.id),t=sumP(p),pc=c.budget?Math.min(100,t/c.budget*100):0;return `<div class="cat" data-a="gocat" data-id="${c.id}"><b>${esc(c.name)}</b><div>${p.length} productos · ${CUR(t)}</div>${c.budget?`<div class="bar ${t>c.budget?'over':''}"><i style="width:${pc}%"></i></div><div style="font-size:12px;color:var(--mut)">Presupuesto ${CUR(c.budget)} · quedan ${CUR(c.budget-t)}</div>`:'<div style="font-size:12px;color:var(--mut)">Sin presupuesto</div>'}</div>`}).join('');
+ const last=all.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ return banner()+`<div class="stats">${tile('Presupuesto total',CUR(S.budget),'<span data-a="budget" style="text-decoration:underline;cursor:pointer">Modificar</span>')}${tile('Valor de la Wishlist',CUR(val),pend.length+' pendientes')}${tile('Disponible',CUR(disp),disp<0?'Te pasas del presupuesto':'Presupuesto menos valor',disp<0?'warn':'ok')}${tile('Productos guardados',all.length,pend.length+' pendientes · '+buy.length+' comprados')}${tile('Valor comprado',CUR(spent),buy.length+' compras')}${tile('Estimado vs. real',(diff>0?'+':'')+CUR(diff),diff>0?'Pagado de más':diff<0?'Ahorrado':'Sin diferencias')}</div><h2>Categorías</h2><div class="cats">${cs}</div><h2>Últimos añadidos</h2>${last.length?`<div class="grid">${last.map(card).join('')}</div>`:'<p class="note">Aún no hay deseos. Pulsa “Añadir deseo” para empezar.</p>'}`;
+}
+function items(){
+ let a=scope().filter(i=>i.st!='comprado');
+ if(V.cat!='all')a=a.filter(i=>i.cat==V.cat);
+ if(V.st!='all')a=a.filter(i=>i.st==V.st);
+ if(V.when!='all')a=a.filter(i=>i.list==V.when);
+ if(V.pr!='all')a=a.filter(i=>i.prio==V.pr);
+ const q=V.q.trim().toLowerCase();
+ if(q)a=a.filter(i=>[i.name,i.store,i.notes,i.desc,i.variant].join(' ').toLowerCase().includes(q));
+ const po={};S.prios.forEach((p,n)=>po[p.id]=n);
+ a.sort(V.sort=='price'?(x,y)=>x.price-y.price:V.sort=='prio'?(x,y)=>po[x.prio]-po[y.prio]:(x,y)=>y.date.localeCompare(x.date));
+ return `<p class="note">${a.length} productos · ${CUR(sumP(a))}</p>`+(a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p class="note">No hay productos con estos filtros.</p>');
+}
+function wishes(){
+ return `<div class="row"><input id="q" placeholder="Buscar por nombre, tienda o nota…" value="${esc(V.q)}"><select id="fs"><option value="all">Todos los estados</option>${['quiero','comparando','pendiente'].map(k=>`<option value="${k}" ${V.st==k?'selected':''}>${ST[k]}</option>`).join('')}</select><select id="fw"><option value="all">Cualquier momento</option>${S.lists.map(l=>`<option value="${l.id}" ${V.when==l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select><select id="so"><option value="new">Más recientes</option><option value="price" ${V.sort=='price'?'selected':''}>Precio</option><option value="prio" ${V.sort=='prio'?'selected':''}>Prioridad</option></select></div><div class="chips"><button class="chip ${V.cat=='all'?'on':''}" data-a="cat" data-id="all">Todas</button>${S.cats.map(c=>`<button class="chip ${V.cat==c.id?'on':''}" data-a="cat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div><div class="chips"><button class="chip ${V.pr=='all'?'on':''}" data-a="prio" data-id="all">Toda prioridad</button>${S.prios.map(p=>`<button class="chip ${V.pr==p.id?'on':''}" data-a="prio" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div><div id="grid">${items()}</div>`;
+}
+const row=i=>`<div class="item-row" data-a="open" data-id="${i.id}">${i.photos[0]?`<img src="${i.photos[0]}" alt="">`:'<div class="no"></div>'}<div><b>${esc(i.name)}</b><br><small>${esc(i.store)} · estimado ${CUR(i.price)}${i.real!=null?' · real '+CUR(i.real):''}</small></div></div>`;
+function bought(){
+ const b=scope().filter(i=>i.st=='comprado'),ar=S.items.filter(i=>i.arch&&(V.list=='all'||i.list==V.list));
+ return `<h2>Compras realizadas</h2><p class="note">${b.length} compras · ${CUR(b.reduce((s,i)=>s+(i.real!=null?+i.real:(+i.price||0)),0))}</p>${b.map(row).join('')||'<p class="note">Todavía no has marcado nada como comprado.</p>'}<h2>Archivo</h2>${ar.map(row).join('')||'<p class="note">Nada archivado.</p>'}`;
+}
+function settings(){
+ const mg=(a,k)=>a.map(x=>`<div class="item-row" style="cursor:default"><div>${esc(x.name)}${k=='c'?`<br><small>Presupuesto: ${x.budget?CUR(x.budget):'sin definir'}</small>`:''}</div>${k=='c'?`<button class="btn alt" data-a="cbud" data-id="${x.id}">Presupuesto</button>`:''}<button class="btn alt" data-a="ren${k}" data-id="${x.id}">Renombrar</button><button class="btn red" data-a="del${k}" data-id="${x.id}">Borrar</button></div>`).join('');
+ return `<h2>Presupuesto general</h2><div class="row"><div class="pr">${CUR(S.budget)}</div><button class="btn" data-a="budget">Modificar</button></div><h2>Cuándo comprarlo (temporadas y ocasiones)</h2>${mg(S.lists,'l')}<button class="btn alt" data-a="newList">+ Nueva temporada u ocasión</button><h2>Categorías</h2>${mg(S.cats,'c')}<button class="btn alt" data-a="newCat">+ Nueva categoría</button><h2>Prioridades</h2>${mg(S.prios,'p')}<button class="btn alt" data-a="newPrio">+ Nueva prioridad</button><h2>Compartir</h2><p class="note">Genera una versión de solo lectura de una lista o categoría para enseñarla a tu familia, sin tus presupuestos ni datos personales.</p><button class="btn" data-a="share">Compartir una lista</button><h2>Copia de seguridad</h2><div class="row"><button class="btn" data-a="export">Exportar copia</button><button class="btn alt" data-a="import">Importar archivo</button><button class="btn alt" data-a="paste">Pegar copia</button></div><h2>Privacidad y límites</h2><p class="note">Almacenamiento: ${PERS?'protegido por el navegador.':'el navegador podría borrarlo si le falta espacio; haz copias.'}${S.lastBackup?' Última copia: '+new Date(S.lastBackup).toLocaleDateString('es-ES')+'.':''}</p><p class="note">Tus datos se guardan solo en este navegador y dispositivo (almacenamiento local). No se envían a ningún servidor ni los ve nadie. Si borras los datos del navegador o desinstalas el icono, se pierden: exporta una copia de vez en cuando. Los datos del iPad y los de otro dispositivo no se sincronizan; usa la copia para pasarlos.</p>`;
+}
+function detail(id){
+ const i=S.items.find(x=>x.id==id);if(!i)return;
+ const kv=(k,v)=>v?`<div class="kv"><span>${k}</span><span>${v}</span></div>`:'';
+ modal(`<div class="gal">${i.photos[0]?`<img id="big" src="${i.photos[0]}" alt="">`:'<div class="ph" style="border-radius:14px">'+NOIMG+'</div>'}</div>${i.photos.length>1?`<div class="th">${i.photos.map((p,n)=>`<img src="${p}" class="${n?'':'on'}" data-a="pic" alt="">`).join('')}</div>`:''}<h2>${esc(i.name)}</h2><div class="pr">${CUR(i.price)}${i.old>i.price?` <s>${CUR(i.old)}</s>`:''}</div><p class="note">${esc(i.desc)}</p>${i.url?`<a class="btn" style="display:block;margin:12px 0" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Ir a la tienda${i.store?' · '+esc(i.store):''}</a>`:''}${kv('Categoría',esc(catName(i.cat)))}${kv('Cuándo comprarlo',esc(listName(i.list)))}${kv('Talla / color / modelo',esc(i.variant))}${kv('Prioridad',esc(PR[i.prio]))}${kv('Añadido',i.date.slice(0,10))}<label>Estado</label><select data-c="st" data-id="${i.id}">${Object.keys(ST).map(k=>`<option value="${k}" ${i.st==k?'selected':''}>${ST[k]}</option>`).join('')}</select>${i.st=='comprado'?`<label>Precio real de compra (€)</label><input type="number" inputmode="decimal" min="0" step="0.01" data-c="real" data-id="${i.id}" value="${i.real==null?'':i.real}">`:''}<label>Notas personales</label><textarea data-c="notes" data-id="${i.id}" placeholder="Esperar a las rebajas, pedirlo para Navidad…">${esc(i.notes)}</textarea><div class="row"><button class="btn" data-a="edit" data-id="${i.id}">Editar</button><button class="btn alt" data-a="arch" data-id="${i.id}">${i.arch?'Restaurar':'Archivar'}</button><button class="btn red" data-a="del" data-id="${i.id}">Eliminar</button></div>`);
+}
+function form(id){
+ const i=id?S.items.find(x=>x.id==id):null;F={photos:i?[...i.photos]:[],id:id||null};
+ const v=k=>esc(i&&i[k]!=null?i[k]:'');
+ const opt=(arr,sel)=>arr.map(([k,n])=>`<option value="${k}" ${sel==k?'selected':''}>${esc(n)}</option>`).join('');
+ modal(`<h2>${i?'Editar deseo':'Nuevo deseo'}</h2><label>Fotografías (la primera es la principal)</label><div class="th" id="fph"></div><label class="btn alt" style="display:block;margin-bottom:12px">+ Añadir fotografías<input type="file" id="fi" accept="image/*" multiple hidden></label><label>Nombre</label><input id="f-name" value="${v('name')}"><label>Descripción</label><textarea id="f-desc">${v('desc')}</textarea><div class="row"><div><label>Precio actual (€)</label><input id="f-price" type="number" inputmode="decimal" min="0" step="0.01" value="${v('price')}"></div><div><label>Precio anterior (€)</label><input id="f-old" type="number" inputmode="decimal" min="0" step="0.01" value="${v('old')}"></div></div><label>Enlace a la tienda</label><input id="f-url" inputmode="url" placeholder="https://" value="${v('url')}"><div class="row"><div><label>Tienda</label><input id="f-store" placeholder="Sephora, Zara, Amazon…" value="${v('store')}"></div><div><label>Talla / color / modelo</label><input id="f-variant" value="${v('variant')}"></div></div><div class="row"><div><label>Categoría</label><select id="f-cat">${opt(S.cats.map(c=>[c.id,c.name]),i?i.cat:V.cat!='all'?V.cat:S.cats[0].id)}</select></div><div><label>¿Cuándo lo quiero comprar?</label><select id="f-list">${opt(S.lists.map(l=>[l.id,l.name]),i?i.list:V.list!='all'?V.list:S.lists[S.lists.length-1].id)}</select></div></div><div class="row"><div><label>Prioridad</label><select id="f-prio">${opt(Object.entries(PR),i?i.prio:'media')}</select></div><div><label>Estado</label><select id="f-st">${opt(Object.entries(ST),i?i.st:'quiero')}</select></div></div><label>Notas personales</label><textarea id="f-notes">${v('notes')}</textarea><button class="btn" style="width:100%" data-a="saveItem">Guardar</button>`);
+ fph();
+}
+function fph(){$('#fph').innerHTML=F.photos.map((p,n)=>`<div class="rm"><img src="${p}" class="${n?'':'on'}" alt=""><button data-a="rmph" data-n="${n}">×</button></div>`).join('')}
+function shrink(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.78))};im.onerror=()=>r(null);im.src=fr.result};fr.onerror=()=>r(null);fr.readAsDataURL(file)})}
+async function out(name,txt,type,title){
+ const f=new File([txt],name,{type});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:title||name});return}}catch(e){if(e&&e.name=='AbortError')return}
+ modal(`<h2>${esc(name)}</h2><p class="note">Copia este texto y guárdalo en Notas o en un archivo con la extensión ${esc(name.split('.').pop())}.</p><textarea id="cp" readonly style="min-height:200px">${esc(txt)}</textarea><button class="btn" data-a="copy">Copiar todo</button>`);
+}
+function shareHTML(a,notes,title){
+ return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{margin:0;background:#07120e;color:#f6efdc;font-family:Georgia,serif;padding:28px 16px}h1{font-weight:400;letter-spacing:.25em;color:#ffd23f;text-align:center}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:1000px;margin:auto}.c{background:#0d1c16;border:1px solid #2ee6a066;border-radius:14px;overflow:hidden}.c img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.c div{padding:12px 14px}h3{margin:0 0 4px}a{color:#ffd23f}p{margin:6px 0 0;font-size:14px;color:#9fbfae}</style></head><body><h1>${esc(title)}</h1><div class="g">${a.map(i=>`<div class="c">${i.photos[0]?`<img src="${i.photos[0]}" alt="">`:''}<div><h3>${esc(i.name)}</h3><b>${CUR(i.price)}</b><p>${esc(i.store)}${i.variant?' · '+esc(i.variant):''}</p>${i.url?`<p><a href="${esc(i.url)}">Ver en la tienda</a></p>`:''}${notes&&i.notes?`<p><i>${esc(i.notes)}</i></p>`:''}</div></div>`).join('')}</div><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body></html>`;
+}
+const act={
+ tab(d){V.tab=d.t;render();scrollTo(0,0)},
+ list(d){V.list=d.id;render()},
+ cat(d){V.cat=d.id;render()},
+ prio(d){V.pr=d.id;render()},
+ newPrio(){ask('Nombre de la nueva prioridad','',v=>{if(v.trim())S.prios.push({id:'p'+uid(),name:v.trim()});rebuildPR()})},
+ renp(d){const p=S.prios.find(x=>x.id==d.id);ask('Renombrar prioridad',p.name,v=>{if(v.trim())p.name=v.trim();rebuildPR()})},
+ delp(d,el){if(S.prios.length<2){toast('Debe quedar al menos una prioridad');return}if(!el.dataset.sure){el.dataset.sure=1;el.textContent='¿Seguro?';return}const to=S.prios.find(x=>x.id!=d.id).id;S.items.forEach(i=>{if(i.prio==d.id)i.prio=to});S.prios=S.prios.filter(x=>x.id!=d.id);if(V.pr==d.id)V.pr='all';rebuildPR();save();render();toast('Prioridad borrada; sus productos pasan a otra')},
+ gocat(d){V.cat=d.id;V.tab='wishes';render()},
+ close,
+ askok(){const v=$('#ai').value;const cb=AK;$('#m').hidden=true;cb(v);save();render()},
+ open(d){detail(d.id)},
+ pic(d,el){$('#big').src=el.src;document.querySelectorAll('.th img').forEach(x=>x.classList.toggle('on',x==el))},
+ new(){form()},
+ edit(d){form(d.id)},
+ rmph(d){F.photos.splice(+d.n,1);fph()},
+ saveItem(){
+  const g=k=>$('#f-'+k).value.trim(),name=g('name');
+  if(!name){toast('Pon un nombre al producto');return}
+  let url=g('url');if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
+  const n=s=>g(s)===''?null:+g(s);
+  const data={name,desc:g('desc'),price:n('price')||0,old:n('old'),url,store:g('store'),variant:g('variant'),cat:g('cat'),list:g('list'),prio:g('prio'),st:g('st'),notes:g('notes'),photos:F.photos};
+  if(F.id){const i=S.items.find(x=>x.id==F.id);Object.assign(i,data)}else S.items.push({id:uid(),date:new Date().toISOString(),real:null,arch:false,...data});
+  close();toast('Guardado');
+ },
+ del(d,el){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='¿Seguro? Pulsa otra vez';return}S.items=S.items.filter(x=>x.id!=d.id);close();toast('Eliminado')},
+ arch(d){const i=S.items.find(x=>x.id==d.id);i.arch=!i.arch;close();toast(i.arch?'Archivado':'Restaurado')},
+ budget(){ask('Presupuesto máximo general (€)',S.budget||'',v=>S.budget=+v||0,1)},
+ cbud(d){const c=S.cats.find(x=>x.id==d.id);ask('Presupuesto de '+esc(c.name)+' (€)',c.budget||'',v=>c.budget=+v||0,1)},
+ newList(){ask('Nombre de la temporada u ocasión','',v=>{if(v.trim())S.lists.push({id:'l'+uid(),name:v.trim()})})},
+ newCat(){ask('Nombre de la nueva categoría','',v=>{if(v.trim())S.cats.push({id:'c'+uid(),name:v.trim(),budget:0})})},
+ renl(d){const l=S.lists.find(x=>x.id==d.id);ask('Renombrar',l.name,v=>{if(v.trim())l.name=v.trim()})},
+ renc(d){const c=S.cats.find(x=>x.id==d.id);ask('Renombrar categoría',c.name,v=>{if(v.trim())c.name=v.trim()})},
+ dell(d,el){if(S.lists.length<2){toast('Debe quedar al menos una opción');return}if(!el.dataset.sure){el.dataset.sure=1;el.textContent='¿Seguro?';return}const to=S.lists.find(x=>x.id!=d.id).id;S.items.forEach(i=>{if(i.list==d.id)i.list=to});S.lists=S.lists.filter(x=>x.id!=d.id);if(V.list==d.id)V.list='all';save();render();toast('Borrada; sus productos pasan a otra opción')},
+ delc(d,el){if(S.cats.length<2){toast('Debe quedar al menos una categoría');return}if(!el.dataset.sure){el.dataset.sure=1;el.textContent='¿Seguro?';return}const to=S.cats.find(x=>x.id!=d.id).id;S.items.forEach(i=>{if(i.cat==d.id)i.cat=to});S.cats=S.cats.filter(x=>x.id!=d.id);if(V.cat==d.id)V.cat='all';save();render();toast('Categoría borrada; sus productos pasan a otra')},
+ share(){modal(`<h2>Compartir (solo lectura)</h2><label>¿Cuándo lo quiero comprar?</label><select id="sl"><option value="all">Todas</option>${S.lists.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select><label>Categoría</label><select id="sc"><option value="all">Todas</option>${S.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label style="display:flex;gap:10px;align-items:center;text-transform:none;font-size:15px"><input type="checkbox" id="sn" style="width:auto;margin:0"> Incluir mis notas</label><p class="note">Se crea una página web independiente con fotos, nombre, precio, tienda y enlace. No incluye presupuestos. Envíala por Mensajes, AirDrop o correo; quien la reciba solo podrá verla.</p><button class="btn" style="width:100%" data-a="doshare">Generar y compartir</button>`)},
+ doshare(){
+  const l=$('#sl').value,c=$('#sc').value,n=$('#sn').checked;
+  const a=S.items.filter(i=>!i.arch&&i.st!='comprado'&&(l=='all'||i.list==l)&&(c=='all'||i.cat==c));
+  if(!a.length){toast('No hay productos en esa selección');return}
+  const t='Wishlist'+(c!='all'?' · '+catName(c):'')+(l!='all'?' · '+listName(l):'');
+  out('wishlist-compartida.html',shareHTML(a,n,t),'text/html',t);
+ },
+ export(){S.lastBackup=Date.now();save();out('wishlist-copia-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S),'application/json')},
+ import(){$('#imp').click()},
+ paste(){modal('<h2>Pegar copia de seguridad</h2><textarea id="pt" style="min-height:200px" placeholder="Pega aquí el contenido del archivo .json"></textarea><button class="btn" data-a="dopaste">Importar</button>')},
+ dopaste(){tryImport($('#pt').value)},
+ doimport(){S=PENDING;PENDING=null;fix();close();toast('Copia importada')},
+ copy(){const t=$('#cp');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}toast('Copiado')}
+};
+function tryImport(txt){
+ try{const d=JSON.parse(txt);if(!Array.isArray(d.items)||!Array.isArray(d.lists)||!Array.isArray(d.cats))throw 0;d.items.forEach(i=>{i.photos=i.photos||[]});PENDING=d;modal(`<h2>Importar copia</h2><p class="note">Contiene ${d.items.length} productos. Sustituirá todo lo que tienes ahora en este dispositivo.</p><button class="btn red" data-a="doimport">Sí, sustituir mis datos</button>`)}
+ catch(e){toast('Ese archivo no es una copia válida')}
+}
+document.addEventListener('click',e=>{
+ if(e.target.id=='m'){close();return}
+ const t=e.target.closest('[data-a]');if(!t)return;
+ const f=act[t.dataset.a];if(f){e.preventDefault();f(t.dataset,t)}
+});
+document.addEventListener('change',async e=>{
+ const t=e.target;
+ if(t.id=='fi'){for(const f of t.files){const p=await shrink(f);if(p)F.photos.push(p)}fph();t.value='';return}
+ if(t.id=='imp'){const f=t.files[0];if(f)tryImport(await f.text());t.value='';return}
+ if(t.id=='fs'){V.st=t.value;$('#grid').innerHTML=items();return}
+ if(t.id=='fw'){V.when=t.value;$('#grid').innerHTML=items();return}
+ if(t.id=='so'){V.sort=t.value;$('#grid').innerHTML=items();return}
+ const c=t.dataset&&t.dataset.c;if(!c)return;
+ const i=S.items.find(x=>x.id==t.dataset.id);
+ if(c=='st'){i.st=t.value;save();detail(i.id)}
+ if(c=='real'){i.real=t.value===''?null:+t.value;saveSoon()}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id=='q'){V.q=t.value;$('#grid').innerHTML=items();return}
+ if(t.dataset&&t.dataset.c=='notes'){S.items.find(x=>x.id==t.dataset.id).notes=t.value;saveSoon()}
+ if(t.dataset&&t.dataset.c=='real'){const i=S.items.find(x=>x.id==t.dataset.id);i.real=t.value===''?null:+t.value;saveSoon()}
+});
+(async()=>{S=await load();try{if((!S||!S.items)&&localStorage.getItem('wl_seen'))LOST=1}catch(e){}if(!S||!S.items)S=def();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(p=>{PERS=p})}catch(e){}S.items.forEach(i=>{i.photos=i.photos||[];i.date=i.date||new Date().toISOString()});fix();render()})();
+</script>
+</body>
+</html>
